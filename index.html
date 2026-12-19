@@ -216,6 +216,12 @@ const 공간 = [
     ] }
 ];
 
+/* =====================================================
+   구글 설문지로 쓴 글을 불러오는 주소 (Apps Script 웹 앱 URL)
+   비워 두면 설문 글은 불러오지 않아요
+   ===================================================== */
+const 설문글주소 = "https://script.google.com/macros/s/AKfycbwH9rlycw27UfIN3MgdaYmB3-2-zHee8pi5YZnPKVDe2sIO3T2fBjnPHrm7zq83_QWQ/exec";
+
 /* 메뉴 그림 (바꾸지 않아도 돼요) */
 const 그림 = {
   home: "M3 11l9-8 9 8M5 9v12h14V9M10 21v-6h4v6",
@@ -267,7 +273,7 @@ function 기록화면(s, g) {
     ${g.사진 ? `<figure class="box full"><img src="${안전(g.사진)}" alt="${안전(g.제목)}"></figure>` : ""}<div class="box text">${안전(g.본문)}</div><p><a href="#${s.주소}">${안전(s.이름)}(으)로 돌아가기</a></p>`;
 }
 
-function 그리기() {
+function 그리기(유지) {
   const 주소 = decodeURIComponent(location.hash.slice(1)) || "home";
   const 짝 = 주소.match(/^([a-z]+)-(\d+)$/), 갈래 = 주소.match(/^([a-z]+)\/(.+)$/);
   const s = 찾기(짝 ? 짝[1] : 갈래 ? 갈래[1] : 주소), g = 짝 && s && s.글 && s.글[짝[2]];
@@ -279,15 +285,29 @@ function 그리기() {
     공간.map((x, i) => (i === 0 ? "<p>기록하고 탐구하기</p>" : x.주소 === "calling" ? "<p>소명과 나눔</p>" : "") +
       `<a href="#${x.주소}"${x.주소 === 지금 ? ' class="on"' + (고른 ? "" : ' aria-current="page"') : ""}>${아이콘(x.주소)}<span>${안전(x.이름)}<small>${안전(x.영어)}</small></span></a>` +
       (x.주소 === 지금 ? `<div class="subs">${x.주제.map(t => `<a href="${주제주소(x, t)}"${t === 고른 ? ' class="on" aria-current="page"' : ""}>${안전(t)}</a>`).join("")}</div>` : "")).join("");
-  메뉴열기(false); scrollTo(0, 0);
+  if (!유지) { 메뉴열기(false); scrollTo(0, 0); }
 }
 function 메뉴열기(열기) { $("side").classList.toggle("show", 열기); document.querySelector(".open").setAttribute("aria-expanded", 열기); }
 document.title = $("name").textContent = 내용.이름;
 $("line").textContent = 내용.한줄소개;
 document.querySelector(".open").onclick = () => 메뉴열기(!$("side").classList.contains("show"));
 document.addEventListener("click", e => { if (!e.target.closest(".side,.open") || e.target.closest(".side a")) 메뉴열기(false); });
-addEventListener("hashchange", 그리기);
+addEventListener("hashchange", () => 그리기());
 그리기();
+
+function 설문글불러오기() {
+  if (!설문글주소) return;
+  fetch(설문글주소).then(r => r.json()).then(d => {
+    (d.posts || []).forEach(p => {
+      const s = 찾기(p.곳);
+      if (!s || !p.제목) return;
+      if (s.자료) s.자료.push({ 제목: p.제목, 주제: p.주제, 설명: p.본문 || p.주제, 주소: p.링크 || "" });
+      else (s.글 = s.글 || []).push({ 제목: p.제목, 날짜: p.날짜 || "", 주제: p.주제, 본문: p.본문 || "", 사진: "" });
+    });
+    그리기(true);
+  }).catch(() => {});
+}
+설문글불러오기();
 </script>
 </body>
 </html>
