@@ -45,7 +45,12 @@ h2{font-size:20px;margin:0 0 14px}
 .photo{display:grid;place-items:center;aspect-ratio:4/3;background:var(--soft);color:var(--main);border-radius:12px;overflow:hidden;text-align:center;font-size:15px}
 .photo img{width:100%;height:100%;object-fit:cover}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0;list-style:none}
-.chips li{background:var(--soft);color:var(--main);border-radius:99px;padding:3px 13px;font-size:14px}
+.chips a{display:block;background:var(--soft);color:var(--main);border-radius:99px;padding:3px 13px;font-size:14px;text-decoration:none;border:1px solid transparent}
+.chips a:hover{border-color:var(--main)}
+.chips a.on{background:var(--main);color:#fff}
+.side .subs{margin:2px 0 8px 30px;border-left:2px solid var(--soft);padding-left:6px}
+.side .subs a{padding:5px 12px;font-size:14px;color:#625e53;border-radius:6px}
+.side .subs a.on{background:var(--soft);color:var(--main);font-weight:700}
 .rows{list-style:none;margin:0;padding:0}
 .rows li{border-bottom:1px solid #eee8da}
 .rows li:last-child{border:0}
@@ -194,8 +199,8 @@ const 공간 = [
     설명: "수업 활동지, 연구자료, 추천 도서, 영상, 교육용 앱을 모아 둡니다. 자료를 누르면 열려요.",
     주제: ["수업 활동지", "연구자료", "추천 도서", "영상", "교육용 앱"],
     자료: [
-      { 제목: "자료 이름 예시", 설명: "PDF", 주소: "" },   // 주소 예: "worksheet.pdf" 또는 "https://..."
-      { 제목: "교실 리프레임 — 학생과의 갈등 장면을 학생의 관점에서 다시 보는 교사 성찰 도구", 설명: "교육용 앱", 주소: "https://classroom-reframe-grace.cuppedhost128.chatgpt.site/" }
+      { 제목: "자료 이름 예시", 주제: "수업 활동지", 설명: "PDF", 주소: "" },   // 주소 예: "worksheet.pdf" 또는 "https://..."
+      { 제목: "교실 리프레임 — 학생과의 갈등 장면을 학생의 관점에서 다시 보는 교사 성찰 도구", 주제: "교육용 앱", 설명: "교육용 앱", 주소: "https://classroom-reframe-grace.cuppedhost128.chatgpt.site/" }
     ] }
 ];
 
@@ -221,7 +226,8 @@ const 아이콘 = 주소 => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d
 
 const 기록목록 = (목록, 공간이름보이기) => `<ul class="rows">${목록.map(g => `<li><a href="#${g.곳}-${g.번호}"><b>${공간이름보이기 ? `<i>${안전(g.공간이름)}</i>` : (g.주제 ? `<i>${안전(g.주제)}</i>` : "")}${안전(g.제목)}</b><small>${안전(g.날짜)}</small></a></li>`).join("") || "<li><div>아직 기록이 없어요</div></li>"}</ul>`;
 const 모든기록 = () => 공간.flatMap(s => (s.글 || []).map((g, i) => ({ ...g, 곳: s.주소, 번호: i, 공간이름: s.이름 }))).sort((a, b) => b.날짜.localeCompare(a.날짜));
-const 머리 = s => `<p class="eng">${안전(s.영어)}</p><h1>${안전(s.이름)}</h1><p class="lead">${안전(s.설명)}</p><ul class="chips">${s.주제.map(t => `<li>${안전(t)}</li>`).join("")}</ul>`;
+const 주제주소 = (s, t) => `#${s.주소}/${encodeURIComponent(t)}`;
+const 머리 = (s, 고른) => `<p class="eng">${안전(s.영어)}${고른 ? " · " + 안전(s.이름) : ""}</p><h1>${안전(고른 || s.이름)}</h1><p class="lead">${고른 ? `${안전(s.이름)} 안에서 '${안전(고른)}' 기록만 모았어요.` : 안전(s.설명)}</p><ul class="chips"><li><a href="#${s.주소}"${고른 ? "" : ' class="on"'}>전체</a></li>${s.주제.map(t => `<li><a href="${주제주소(s, t)}"${t === 고른 ? ' class="on"' : ""}>${안전(t)}</a></li>`).join("")}</ul>`;
 
 function 홈() {
   return `<div class="box hero"><div><p class="eng">${안전(내용.좌우명)}</p><h1>${줄(내용.인사말)}</h1><p class="lead">${줄(내용.인사설명)}</p><a class="btn" href="#calling">나의 소명 보기</a></div>${사진칸(내용.대표사진, "여기에 대표 사진")}</div>
@@ -231,14 +237,17 @@ function 홈() {
   <h2>정원 둘러보기</h2><div class="cards">${공간.map(s => `<a href="#${s.주소}"><b>${안전(s.이름)}</b><small>${안전(s.영어)}</small></a>`).join("")}</div>`;
 }
 
-function 공간화면(s) {
-  if (s.자료) return 머리(s) + `<div class="box"><ul class="rows">${s.자료.map(f => `<li>${f.주소 ? `<a href="${안전(f.주소)}" target="_blank" rel="noopener">` : "<div>"}<b>${안전(f.제목)}</b><small>${안전(f.설명)}</small>${f.주소 ? "</a>" : "</div>"}</li>`).join("")}</ul></div>`;
-  const 위 = s.주소 === "calling" ? `<div class="calling">${내용.소명.map(c => `<div><h2 class="serif">${안전(c.말)}</h2><p>${안전(c.질문)}</p><p class="ans">${안전(c.답)}</p></div>`).join("")}</div>
+function 공간화면(s, 고른) {
+  if (s.자료) {
+    const 자료들 = s.자료.filter(f => !고른 || (f.주제 || f.설명) === 고른);
+    return 머리(s, 고른) + `<div class="box"><ul class="rows">${자료들.map(f => `<li>${f.주소 ? `<a href="${안전(f.주소)}" target="_blank" rel="noopener">` : "<div>"}<b>${안전(f.제목)}</b><small>${안전(f.주제 || f.설명)}</small>${f.주소 ? "</a>" : "</div>"}</li>`).join("") || "<li><div>아직 자료가 없어요</div></li>"}</ul></div>`;
+  }
+  const 위 = s.주소 === "calling" && !고른 ? `<div class="calling">${내용.소명.map(c => `<div><h2 class="serif">${안전(c.말)}</h2><p>${안전(c.질문)}</p><p class="ans">${안전(c.답)}</p></div>`).join("")}</div>
     <div class="box statement"><p class="eng">My Calling Statement</p><h2>나의 소명 선언문</h2><p class="text serif say">${안전(내용.소명선언)}</p>${내용.소명선언영어 ? `<p class="closing serif">${안전(내용.소명선언영어)}</p>` : ""}</div>` : "";
-  const 목록 = (s.글 || []).map((g, i) => ({ ...g, 곳: s.주소, 번호: i })).sort((a, b) => b.날짜.localeCompare(a.날짜));
+  const 목록 = (s.글 || []).map((g, i) => ({ ...g, 곳: s.주소, 번호: i })).filter(g => !고른 || g.주제 === 고른).sort((a, b) => b.날짜.localeCompare(a.날짜));
   const 사진들 = 목록.filter(g => g.사진);
   const 갤러리 = 사진들.length ? `<div class="gallery">${사진들.map(g => `<a href="#${g.곳}-${g.번호}"><img src="${안전(g.사진)}" alt="${안전(g.제목)}"></a>`).join("")}</div>` : "";
-  return 머리(s) + 위 + 갤러리 + `<div class="box"><h2>기록</h2>${기록목록(목록, false)}</div>`;
+  return 머리(s, 고른) + 위 + 갤러리 + `<div class="box"><h2>기록</h2>${기록목록(목록, false)}</div>`;
 }
 
 function 기록화면(s, g) {
@@ -248,13 +257,16 @@ function 기록화면(s, g) {
 
 function 그리기() {
   const 주소 = decodeURIComponent(location.hash.slice(1)) || "home";
-  const 짝 = 주소.match(/^([a-z]+)-(\d+)$/), s = 찾기(짝 ? 짝[1] : 주소), g = 짝 && s && s.글 && s.글[짝[2]];
+  const 짝 = 주소.match(/^([a-z]+)-(\d+)$/), 갈래 = 주소.match(/^([a-z]+)\/(.+)$/);
+  const s = 찾기(짝 ? 짝[1] : 갈래 ? 갈래[1] : 주소), g = 짝 && s && s.글 && s.글[짝[2]];
+  const 고른 = 갈래 && s && s.주제.includes(갈래[2]) ? 갈래[2] : (g ? g.주제 : "");
   const 지금 = s ? s.주소 : "home";
-  $("main").innerHTML = g ? 기록화면(s, g) : s ? 공간화면(s) : 홈();
+  $("main").innerHTML = g ? 기록화면(s, g) : s ? 공간화면(s, 갈래 ? 고른 : "") : 홈();
   $("side").innerHTML =
     `<a href="#home"${지금 === "home" ? ' class="on" aria-current="page"' : ""}>${아이콘("home")}<span>나를 소개합니다<small>Home</small></span></a>` +
     공간.map((x, i) => (i === 0 ? "<p>기록하고 탐구하기</p>" : x.주소 === "calling" ? "<p>소명과 나눔</p>" : "") +
-      `<a href="#${x.주소}"${x.주소 === 지금 ? ' class="on" aria-current="page"' : ""}>${아이콘(x.주소)}<span>${안전(x.이름)}<small>${안전(x.영어)}</small></span></a>`).join("");
+      `<a href="#${x.주소}"${x.주소 === 지금 ? ' class="on"' + (고른 ? "" : ' aria-current="page"') : ""}>${아이콘(x.주소)}<span>${안전(x.이름)}<small>${안전(x.영어)}</small></span></a>` +
+      (x.주소 === 지금 ? `<div class="subs">${x.주제.map(t => `<a href="${주제주소(x, t)}"${t === 고른 ? ' class="on" aria-current="page"' : ""}>${안전(t)}</a>`).join("")}</div>` : "")).join("");
   메뉴열기(false); scrollTo(0, 0);
 }
 function 메뉴열기(열기) { $("side").classList.toggle("show", 열기); document.querySelector(".open").setAttribute("aria-expanded", 열기); }
