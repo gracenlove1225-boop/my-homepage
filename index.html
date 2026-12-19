@@ -3,76 +3,95 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>나만의 홈페이지</title>
+<title>Grace's Learning Garden</title>
 <style>
 /* ========== 색깔 바꾸는 곳 ========== */
 :root{
-  --main:#1d4f91;     /* 대표 색 (맨 위, 선택한 메뉴) */
-  --point:#ffc94d;    /* 강조 색 (버튼) */
-  --soft:#eaf1fa;     /* 연한 색 (선택한 메뉴 바탕) */
-  --back:#f4f6f9;     /* 전체 바탕 */
-  --ink:#1c2733;      /* 글자 색 */
+  --main:#55735a;     /* 대표 색: 세이지 그린 (맨 위, 선택한 메뉴) */
+  --point:#d8b26e;    /* 강조 색: 따뜻한 금빛 (버튼) */
+  --soft:#e7eee2;     /* 연한 초록 (선택한 메뉴 바탕) */
+  --back:#faf6ec;     /* 전체 바탕: 아이보리 */
+  --ink:#2f2e29;      /* 글자 색 */
+  --line:#e6dfcf;     /* 테두리 색 */
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--back);color:var(--ink);font:17px/1.7 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
+body{margin:0;background:var(--back);color:var(--ink);font:17px/1.75 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
 button,a{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--point);outline-offset:2px}
+.serif,h1,.top strong{font-family:"Noto Serif KR","Nanum Myeongjo","Batang","AppleMyungjo",serif}
 .top{position:sticky;top:0;z-index:3;height:68px;background:var(--main);color:#fff;display:flex;align-items:center;gap:14px;padding:0 28px}
-.top strong{font-size:24px;letter-spacing:-.02em}
-.top span{opacity:.85;font-size:15px;margin-left:auto}
+.top strong{font-size:23px;letter-spacing:-.01em}
+.top span{opacity:.9;font-size:15px;margin-left:auto}
 .open{display:none;background:none;border:0;padding:8px;cursor:pointer;line-height:0}
-.side{position:fixed;top:68px;bottom:0;left:0;width:236px;background:#fff;border-right:1px solid #dde4ec;padding:18px 12px;overflow:auto;z-index:2}
-.side p{margin:20px 14px 6px;font-size:13px;font-weight:700;color:#5d6b7a}
-.side a{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:8px;text-decoration:none;font-size:16px;color:#43505e}
+.side{position:fixed;top:68px;bottom:0;left:0;width:246px;background:#fffdf8;border-right:1px solid var(--line);padding:18px 12px;overflow:auto;z-index:2}
+.side p{margin:20px 14px 6px;font-size:13px;font-weight:700;color:#7a7566}
+.side a{display:flex;align-items:center;gap:12px;padding:9px 14px;border-radius:8px;text-decoration:none;font-size:16px;color:#4a4840}
+.side a small{display:block;font-size:12px;color:#8c877a;line-height:1.3}
 .side a:hover{background:var(--back)}
 .side a.on{background:var(--soft);color:var(--main);font-weight:700}
+.side a.on small{color:var(--main)}
 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
-main{margin-left:236px;padding:36px;max-width:1180px}
-h1{font-size:30px;margin:0 0 6px;letter-spacing:-.02em;line-height:1.35}
-h2{font-size:21px;margin:0 0 14px}
-.lead{margin:0 0 26px;color:#536070}
-.box{background:#fff;border:1px solid #dde4ec;border-radius:12px;padding:26px}
-.hero{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center;margin-bottom:24px}
-.hero h1{font-size:36px;margin-bottom:12px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.btn{display:inline-block;background:var(--point);color:#1c2733;font-weight:700;text-decoration:none;border:0;border-radius:8px;padding:11px 22px;cursor:pointer}
-.photo{display:grid;place-items:center;aspect-ratio:4/3;background:var(--soft);color:var(--main);border-radius:10px;overflow:hidden;text-align:center;font-size:15px}
+main{margin-left:246px;padding:38px;max-width:1180px}
+h1{font-size:31px;margin:0 0 4px;letter-spacing:-.01em;line-height:1.4}
+h2{font-size:20px;margin:0 0 14px}
+.eng{margin:0;color:var(--main);font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.lead{margin:0 0 22px;color:#625e53}
+.box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px;margin-bottom:22px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center}
+.hero h1{font-size:34px;margin:6px 0 14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.two .box{margin-bottom:0}
+.btn{display:inline-block;background:var(--point);color:#2f2e29;font-weight:700;text-decoration:none;border:0;border-radius:8px;padding:10px 22px;cursor:pointer}
+.photo{display:grid;place-items:center;aspect-ratio:4/3;background:var(--soft);color:var(--main);border-radius:12px;overflow:hidden;text-align:center;font-size:15px}
 .photo img{width:100%;height:100%;object-fit:cover}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0;list-style:none}
+.chips li{background:var(--soft);color:var(--main);border-radius:99px;padding:3px 13px;font-size:14px}
 .rows{list-style:none;margin:0;padding:0}
-.rows li{border-bottom:1px solid #e6ebf1}
+.rows li{border-bottom:1px solid #eee8da}
 .rows li:last-child{border:0}
-.rows a,.rows div{display:flex;justify-content:space-between;gap:16px;padding:13px 2px;text-decoration:none}
+.rows a,.rows div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:13px 2px;text-decoration:none}
 .rows a:hover b{color:var(--main);text-decoration:underline;text-underline-offset:4px}
 .rows b{font-weight:600}
-.rows small{color:#5d6b7a;font-size:14px;white-space:nowrap}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.grid figure{margin:0}
-.grid figcaption{padding-top:8px}
+.rows i{font-style:normal;font-size:13px;color:var(--main);margin-right:8px}
+.rows small{color:#7a7566;font-size:14px;white-space:nowrap}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.cards a{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;text-decoration:none}
+.cards a:hover{border-color:var(--main)}
+.cards b{display:block;font-size:17px}
+.cards small{color:#7a7566;font-size:13px}
+.calling{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:22px}
+.calling div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--main);border-radius:12px;padding:22px}
+.calling h2{margin:0;color:var(--main)}
+.calling p{margin:4px 0 12px;font-weight:600}
+.calling .ans{font-weight:400;color:#4a4840;white-space:pre-line;margin:0}
 .text{white-space:pre-line}
-details{border-bottom:1px solid #e6ebf1;padding:14px 2px}
-details:last-child{border:0}
-summary{font-weight:600;cursor:pointer}
-details p{margin:10px 0 0}
-.calhead{display:flex;align-items:center;gap:10px;margin-bottom:14px}
-.calhead h2{margin:0;min-width:140px;text-align:center}
-.calhead button{border:1px solid #cfd8e2;background:#fff;border-radius:8px;padding:5px 14px;cursor:pointer}
-.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid #e0e6ee;border-left:1px solid #e0e6ee}
-.cal>*{border-right:1px solid #e0e6ee;border-bottom:1px solid #e0e6ee;padding:6px 8px;font-size:14px}
-.cal .w{text-align:center;font-weight:700;background:var(--back)}
-.cal .d{min-height:86px}
-.cal .now{background:var(--soft)}
-.cal em{display:block;font-style:normal;background:var(--main);color:#fff;border-radius:5px;padding:2px 6px;margin-top:4px;font-size:13px;line-height:1.45}
+h2 .sub{font-size:14px;font-weight:400;color:#8c877a;margin-left:6px}
+blockquote.big{font-size:20px;line-height:1.7}
+.story{max-width:760px}
+.closing{margin:22px 0 0;padding-top:16px;border-top:1px solid #eee8da;color:var(--main);font-size:18px;font-style:italic}
+.statement{background:var(--soft);border-color:#cfdcc8;text-align:center;padding:34px 30px}
+.statement .say{font-size:20px;line-height:1.85;max-width:760px;margin:0 auto}
+.statement .closing{border-color:#cfdcc8}
+.full{margin:0 0 22px;padding:14px;text-align:center}
+.full img{max-width:100%;max-height:80vh;border-radius:8px}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:22px}
+.gallery a{position:relative;display:block;aspect-ratio:1;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.gallery a:hover img{transform:scale(1.03)}
+.gallery span{position:absolute;left:0;right:0;bottom:0;padding:6px 10px;background:linear-gradient(transparent,rgba(0,0,0,.45));color:#fff;font-size:13px}
+@media(max-width:800px){.gallery{grid-template-columns:1fr 1fr}}
+.eng-quote{margin:0;padding-left:20px;color:#7a7566;font-size:15px;font-style:italic}
+blockquote{margin:0 0 12px;padding:4px 0 4px 16px;border-left:4px solid var(--point);color:#4a4840}
+@media(max-width:900px){.cards{grid-template-columns:1fr 1fr}}
 @media(max-width:800px){
   .open{display:block;margin-left:-8px}
-  .top{padding:0 18px}.top span{display:none}.top strong{font-size:21px}
-  .side{transform:translateX(-100%);visibility:hidden;transition:transform .2s,visibility .2s;width:260px}
-  .side.show{transform:none;visibility:visible;box-shadow:0 0 0 100vmax rgba(20,30,45,.45)}
+  .top{padding:0 18px}.top span{display:none}.top strong{font-size:20px}
+  .side{transform:translateX(-100%);visibility:hidden;transition:transform .2s,visibility .2s;width:270px}
+  .side.show{transform:none;visibility:visible;box-shadow:0 0 0 100vmax rgba(30,35,25,.45)}
   main{margin-left:0;padding:22px 16px}
-  .hero,.two{grid-template-columns:1fr}
-  .hero h1{font-size:29px}
-  .grid{grid-template-columns:1fr 1fr;gap:16px}
+  .hero,.two,.calling{grid-template-columns:1fr}
+  .hero h1{font-size:28px}
   .box{padding:20px}
-  .cal>*{padding:4px 3px}.cal .d{min-height:64px}.cal em{font-size:11px;padding:1px 3px;word-break:break-all}
 }
 </style>
 </head>
@@ -88,119 +107,161 @@ details p{margin:10px 0 0}
 <script>
 /* =====================================================
    내용 바꾸는 곳: 따옴표 안의 글자만 바꾸면 됩니다
+   줄을 바꾸고 싶으면 \n 을 쓰세요
    ===================================================== */
 const 내용 = {
-  이름: "홈페이지 이름",
-  한줄소개: "여기에 한 줄 소개를 쓰세요",
+  이름: "Grace's Learning Garden",
+  한줄소개: "삶과 배움, 그리고 소명의 정원",
 
-  인사말: "반갑습니다.\n여기에 인사말을 쓰세요",
-  인사설명: "누구를 위한 홈페이지인지, 무엇을 볼 수 있는지 짧게 적어 주세요.",
-  대표사진: "",   // 사진을 같은 폴더에 넣고 파일 이름을 쓰세요. 예: "main.jpg"
+  /* ----- 홈 · 나를 소개합니다 ----- */
+  인사말: "삶을 기록하고,\n배움을 성찰하며,\n발견한 지혜를 나눕니다.",
+  인사설명: "이곳은 영어교사 그레이스가 삶과 수업, 독서와 연구를 차곡차곡 쌓아 가는 살아 있는 포트폴리오입니다.",
+  좌우명: "Living, Learning, Becoming, and Sharing",
+  대표사진: "main.jpg",   // 사진을 같은 폴더에 넣고 파일 이름을 쓰세요. 예: "main.jpg"
+  나의이야기: "나는 영어를 가르치며 학생들과 함께 성장해 온 교사이자 평생학습자이다.\n\n교직 생활을 이어오면서 '무엇을 어떻게 가르칠 것인가'라는 질문은 점차 '교육이란 무엇인가', '나는 어떤 교사로 존재할 것인가', '교육을 통해 어떤 세상을 만들어 갈 것인가'라는 질문으로 깊어졌다. 좋은 수업을 만드는 교사를 넘어, 학생들의 존재를 존중하고 가능성을 발견하며, 학생들이 자신의 삶을 주체적이고 책임 있게 살아가도록 돕는 교사가 되고 싶다.\n\n요즘은 IB, 프로젝트 기반 학습(PBL), 시스템사고, 교육철학, 덴마크 교육을 공부하고 있으며, 대학원에서 한국어교육학을 배우면서 교육에 대한 시야를 넓혀가고 있다. 독서와 명상, 글쓰기, 동료 교사들과의 전문적 학습공동체 활동 역시 나를 성장시키는 소중한 배움의 과정이다.\n\n서로 다른 배움의 여정을 걷고 있는 것처럼 보이지만, 그 중심에는 언제나 하나의 질문이 있다.\n'어떻게 하면 나의 성장이 다른 사람의 성장으로 이어지고, 우리가 함께 더 나은 세상을 만들어 갈 수 있을까?'\n\n이 정원은 그 질문에 대한 답을 찾아가는 과정에서 만들어졌다. 삶의 순간들을 기록하고, 배움의 흔적을 남기며, 흩어져 있는 생각과 경험을 연결하고 싶었다. 그리고 그 과정에서 발견한 작은 지혜들을 함께 나누고 싶었다.\n\n아직 완성되지 않은 나처럼, 이 정원도 계속해서 자라날 것이다. 때로는 새로운 씨앗을 심고, 때로는 오래된 생각을 가지치기하며, 함께 배움을 나누는 사람들과 풍성한 정원을 가꾸어 가고 싶다.\n\n이곳은 내가 이루어 온 것들을 보여주는 공간이기보다, 내가 어떤 사람으로 되어가고 있는지를 담아내는 살아 있는 배움의 정원이다.",
+  나의이야기영어: "I am not a finished teacher, but a lifelong learner in the process of becoming.",
+  교육철학: "교육은 한 사람이 자기 자신으로 존재하면서도, 타인과 세계를 향해 책임 있게 살아갈 수 있도록 돕는 일이다.",
+  교육철학영어: "Education is about helping individuals become themselves while learning to live responsibly with others and in the world.",
 
-  소개: "이름, 하는 일, 좋아하는 것을 적어 주세요.\n\n이 홈페이지를 만든 이유도 함께 적으면 좋아요.",
-
-  글: [
-    { 제목: "첫 번째 글 제목", 날짜: "2026-12-19", 본문: "여기에 글을 쓰세요.\n\n줄을 바꾸면 화면에서도 줄이 바뀝니다." },
-    { 제목: "두 번째 글 제목", 날짜: "2026-12-18", 본문: "여기에 글을 쓰세요." },
-    { 제목: "세 번째 글 제목", 날짜: "2026-12-17", 본문: "여기에 글을 쓰세요." }
+  /* ----- 나의 소명: 네 가지 질문에 대한 나의 답 ----- */
+  소명: [
+    { 말: "Being",     질문: "나는 어떤 사람인가?",
+      답: "나는 온전한 사랑 안에서 존재 자체로 존엄한 사람이며, 인간의 가능성을 믿고 배움과 성찰을 통해 삶의 의미를 탐구하는 평생학습자이다. 완벽하지 않은 나 자신을 있는 그대로 받아들이며, 타인의 존재 또한 존중하고 사랑하고자 한다." },
+    { 말: "Belonging", 질문: "나는 누구와 연결되어 있는가?",
+      답: "나는 가족, 학생, 동료 교사, 배움의 공동체를 넘어 세상의 모든 존재와 연결되어 있다. 나의 행복과 성장이 타인의 행복과 성장에 연결되어 있음을 기억하며, 서로의 삶을 돌보고 함께 살아가는 공동체의 일원이 되고자 한다." },
+    { 말: "Becoming",  질문: "나는 어떤 사람이 되어가고 있는가?",
+      답: "나는 끊임없는 배움과 성찰을 통해 지혜와 전문성, 사랑과 연민을 갖춘 교사이자 인간으로 성장하고 있다. 더 많이 아는 사람을 넘어 더 깊이 이해하는 사람으로, 나의 성장에 머무르지 않고 다른 사람의 성장을 돕는 사람으로 되어가고 있다." },
+    { 말: "Calling",   질문: "나는 세상의 어떤 부름에 응답하고 있는가?",
+      답: "나는 교육을 통해 학생들이 자신의 존엄성과 가능성을 발견하고, 자유롭고 책임 있는 주체로서 타인과 세계의 부름에 응답하며 살아가도록 돕는 일에 소명을 느낀다. 나에게 주어진 배움과 재능을 기꺼이 나누며, 더 인간적이고 따뜻한 교육과 세상을 만들어가는 데 기여하고자 한다." }
   ],
 
-  자료: [
-    { 제목: "강의 자료 이름", 설명: "PDF", 주소: "" },   // 주소 예: "lecture.pdf" 또는 "https://..."
-    { 제목: "함께 보는 자료", 설명: "링크", 주소: "" }
-  ],
-
-  사진: [
-    { 파일: "", 설명: "사진 설명 1" },   // 파일 예: "photo1.jpg"
-    { 파일: "", 설명: "사진 설명 2" },
-    { 파일: "", 설명: "사진 설명 3" },
-    { 파일: "", 설명: "사진 설명 4" },
-    { 파일: "", 설명: "사진 설명 5" },
-    { 파일: "", 설명: "사진 설명 6" }
-  ],
-
-  일정: [
-    { 날짜: "2026-12-19", 제목: "홈페이지 만든 날" },
-    { 날짜: "2026-12-28", 제목: "일정 예시" },
-    { 날짜: "2027-01-09", 제목: "다음 일정 예시" }
-  ],
-
-  질문: [
-    { 질문: "자주 받는 질문을 쓰세요", 답: "여기에 답을 쓰세요." },
-    { 질문: "두 번째 질문을 쓰세요", 답: "여기에 답을 쓰세요." }
-  ],
-
-  연락: "공개해도 괜찮은 연락 방법만 적어 주세요.\n예: 인스타그램 주소"
+  /* ----- 나의 소명 선언문 ----- */
+  소명선언: "나는 사랑 안에서 존재하고, 관계 속에서 성장하며, 배움을 통해 끊임없이 되어가고, 교육을 통해 세상의 부름에 응답한다.\n\n나의 성장이 다른 사람의 성장을 돕고, 우리의 성장이 더 나은 세상을 만드는 데 기여하는 삶을 살아가고자 한다.",
+  소명선언영어: "Rooted in love, connected to others, committed to lifelong growth, and called to serve the world through education."
 };
 
-/* 왼쪽 메뉴: 이름을 바꾸거나 줄을 지울 수 있어요 */
-const 메뉴 = [
-  { 주소: "home",  이름: "홈",       그림: "M3 11l9-8 9 8M5 9v12h14V9M10 21v-6h4v6" },
-  { 묶음: "나의 기록" },
-  { 주소: "about", 이름: "소개",     그림: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4 21c0-4 4-6 8-6s8 2 8 6" },
-  { 주소: "posts", 이름: "글 모음",   그림: "M12 6c-2-2-6-2-9-1v14c3-1 7-1 9 1 2-2 6-2 9-1V5c-3-1-7-1-9 1v14" },
-  { 주소: "photos",이름: "사진첩",    그림: "M4 7h4l2-3h4l2 3h4v13H4zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8" },
-  { 묶음: "함께 보기" },
-  { 주소: "files", 이름: "자료실",    그림: "M3 5h6l2 3h10v12H3z" },
-  { 주소: "days",  이름: "일정",     그림: "M4 5h16v16H4zM4 10h16M8 3v4M16 3v4" },
-  { 주소: "qna",   이름: "질문과 답", 그림: "M4 4h16v13H10l-5 4v-4H4zM8 9h8M8 13h5" },
-  { 주소: "contact",이름: "연락",    그림: "M3 6h18v13H3zM3 7l9 7 9-7" }
+/* =====================================================
+   공간(메뉴)마다 기록을 쌓는 곳
+   기록 하나 = { 제목: "", 날짜: "2026-12-19", 주제: "", 본문: "", 사진: "" }
+   새 기록은 맨 위에 한 줄 복사해서 붙여 넣으면 됩니다
+   ===================================================== */
+const 공간 = [
+  { 주소: "life", 이름: "삶의 기록", 영어: "My Life",
+    설명: "일상의 순간과 감사, 명상과 여행의 기억을 모아 둡니다.",
+    주제: ["일상", "사진", "여행", "감사일기", "명상", "에세이"],
+    글: [
+      { 제목: "With Beauty Before Me", 날짜: "2024-09-01", 주제: "사진", 본문: "With beauty before me, I walk.\n나바호 축복 기도문을 담은 저녁 호숫가.\n\n여기에 이날의 이야기를 적어 보세요.", 사진: "life-2024-09-01.jpg" },
+      { 제목: "살며 사랑하며 배우며", 날짜: "2024-05-15", 주제: "사진", 본문: "나뭇잎 사이로 올려다본 하늘.\n\n여기에 이날의 이야기를 적어 보세요.", 사진: "life-2024-05-15.jpg" },
+      { 제목: "Beauty Everywhere You Look", 날짜: "2023-10-30", 주제: "사진", 본문: "창가에 스며든 빛과 작은 화분.\n\n여기에 이날의 이야기를 적어 보세요.", 사진: "life-2023-10-30.jpg" }
+    ] },
+
+  { 주소: "teaching", 이름: "수업연구소", 영어: "Teaching Lab",
+    설명: "수업의 결과뿐 아니라, 수업을 만들어 가는 과정을 기록하는 교사의 실험실입니다.",
+    주제: ["영어수업", "PBL", "IB", "AI 융합수업", "평가", "행복수업", "수업 성찰"],
+    글: [
+      { 제목: "수업 성찰 예시", 날짜: "2026-12-18", 주제: "수업 성찰", 본문: "오늘 수업에서 배운 것, 학생들의 반응, 다음에 바꿔 볼 점을 적어 보세요.", 사진: "" }
+    ] },
+
+  { 주소: "journey", 이름: "배움의 여정", 영어: "Learning Journey",
+    설명: "연수와 강연, 학습공동체, 탐방과 대학원 공부의 발자취입니다.",
+    주제: ["연수", "강연", "학습공동체", "덴마크 교육 탐방", "대학원 공부"],
+    글: [
+      { 제목: "배움 기록 예시", 날짜: "2026-12-17", 주제: "대학원 공부", 본문: "무엇을 배웠고, 어떤 질문이 남았는지 적어 보세요.", 사진: "" }
+    ] },
+
+  { 주소: "reading", 이름: "읽고 사유하기", 영어: "Reading & Thinking",
+    설명: "책과 책, 책과 삶, 철학과 교육을 연결하는 사유의 정원입니다.",
+    주제: ["독서노트", "철학", "인상 깊은 문장", "질문", "글쓰기"],
+    글: [
+      { 제목: "독서노트 예시", 날짜: "2026-12-16", 주제: "독서노트", 본문: "책 제목, 마음에 남은 문장, 내 삶과 교실에 연결한 생각을 적어 보세요.", 사진: "" }
+    ] },
+
+  { 주소: "research", 이름: "탐구와 연구", 영어: "Research Lab",
+    설명: "시스템사고, IB, 교육철학, 한국어교육, 미래교육에 대한 탐구를 쌓아 갑니다.",
+    주제: ["시스템사고", "IB", "교육철학", "한국어교육", "미래교육"],
+    글: [
+      { 제목: "연구 메모 예시", 날짜: "2026-12-15", 주제: "시스템사고", 본문: "탐구하고 있는 질문과 지금까지 알게 된 것을 적어 보세요.", 사진: "" }
+    ] },
+
+  { 주소: "calling", 이름: "나의 소명", 영어: "My Calling",
+    설명: "Being, Belonging, Becoming, Calling. 다양한 관심과 활동을 하나로 이어 주는 중심, 나의 닻입니다.",
+    주제: ["삶의 비전", "교사로서의 존재 목적", "앞으로의 프로젝트"],
+    글: [
+      { 제목: "앞으로의 프로젝트 예시", 날짜: "2026-12-14", 주제: "앞으로의 프로젝트", 본문: "이루고 싶은 일과 그 이유를 적어 보세요.", 사진: "" }
+    ] },
+
+  { 주소: "resources", 이름: "배움 나눔", 영어: "Resources",
+    설명: "수업 활동지, 연구자료, 추천 도서, 영상, 교육용 앱을 모아 둡니다. 자료를 누르면 열려요.",
+    주제: ["수업 활동지", "연구자료", "추천 도서", "영상", "교육용 앱"],
+    자료: [
+      { 제목: "자료 이름 예시", 설명: "PDF", 주소: "" },   // 주소 예: "worksheet.pdf" 또는 "https://..."
+      { 제목: "교육용 앱 예시", 설명: "링크", 주소: "" }
+    ] }
 ];
+
+/* 메뉴 그림 (바꾸지 않아도 돼요) */
+const 그림 = {
+  home: "M3 11l9-8 9 8M5 9v12h14V9M10 21v-6h4v6",
+  life: "M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10",
+  teaching: "M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3",
+  journey: "M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15",
+  reading: "M12 6c-2-2-6-2-9-1v14c3-1 7-1 9 1 2-2 6-2 9-1V5c-3-1-7-1-9 1v14",
+  research: "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14M21 21l-5-5",
+  calling: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18M15.5 8.5l-2 5-5 2 2-5z",
+  resources: "M3 5h6l2 3h10v12H3z"
+};
 
 /* ========== 여기부터는 화면을 그리는 부분 ========== */
 const $ = id => document.getElementById(id);
 const 안전 = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
 const 줄 = s => 안전(s).replace(/\n/g, "<br>");
 const 사진칸 = (파일, 글) => `<div class="photo">${파일 ? `<img src="${안전(파일)}" alt="${안전(글)}">` : 안전(글)}</div>`;
-const 오늘 = new Date();
-const 날짜글 = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
-let 달 = new Date(오늘.getFullYear(), 오늘.getMonth(), 1);
+const 찾기 = 주소 => 공간.find(x => x.주소 === 주소);
+const 아이콘 = 주소 => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${그림[주소] || 그림.home}"/></svg>`;
 
-const 글목록 = 개수 => `<ul class="rows">${내용.글.slice(0, 개수).map((g, i) => `<li><a href="#post-${i}"><b>${안전(g.제목)}</b><small>${안전(g.날짜)}</small></a></li>`).join("") || "<li><div>아직 글이 없어요</div></li>"}</ul>`;
-const 다가오는 = () => {
-  const 목록 = 내용.일정.filter(x => x.날짜 >= 날짜글(오늘)).sort((a, b) => a.날짜.localeCompare(b.날짜)).slice(0, 3);
-  return `<ul class="rows">${목록.map(x => `<li><div><b>${안전(x.제목)}</b><small>${안전(x.날짜)}</small></div></li>`).join("") || "<li><div>다가오는 일정이 없어요</div></li>"}</ul>`;
-};
-const 달력 = () => {
-  const y = 달.getFullYear(), m = 달.getMonth(), 끝 = new Date(y, m + 1, 0).getDate();
-  let 칸 = [..."일월화수목금토"].map(w => `<div class="w">${w}</div>`).join("") + "<div></div>".repeat(달.getDay());
-  for (let d = 1; d <= 끝; d++) {
-    const 날 = 날짜글(new Date(y, m, d));
-    칸 += `<div class="d${날 === 날짜글(오늘) ? " now" : ""}">${d}${내용.일정.filter(x => x.날짜 === 날).map(x => `<em>${안전(x.제목)}</em>`).join("")}</div>`;
-  }
-  칸 += "<div></div>".repeat((7 - (달.getDay() + 끝) % 7) % 7);
-  return `<div class="box"><div class="calhead"><button data-m="-1" aria-label="이전 달">이전</button><h2>${y}년 ${m + 1}월</h2><button data-m="1" aria-label="다음 달">다음</button></div><div class="cal">${칸}</div></div>`;
-};
-const 제목 = (t, s) => `<h1>${t}</h1><p class="lead">${s}</p>`;
+const 기록목록 = (목록, 공간이름보이기) => `<ul class="rows">${목록.map(g => `<li><a href="#${g.곳}-${g.번호}"><b>${공간이름보이기 ? `<i>${안전(g.공간이름)}</i>` : (g.주제 ? `<i>${안전(g.주제)}</i>` : "")}${안전(g.제목)}</b><small>${안전(g.날짜)}</small></a></li>`).join("") || "<li><div>아직 기록이 없어요</div></li>"}</ul>`;
+const 모든기록 = () => 공간.flatMap(s => (s.글 || []).map((g, i) => ({ ...g, 곳: s.주소, 번호: i, 공간이름: s.이름 }))).sort((a, b) => b.날짜.localeCompare(a.날짜));
+const 머리 = s => `<p class="eng">${안전(s.영어)}</p><h1>${안전(s.이름)}</h1><p class="lead">${안전(s.설명)}</p><ul class="chips">${s.주제.map(t => `<li>${안전(t)}</li>`).join("")}</ul>`;
 
-const 화면 = {
-  home: () => `<div class="box hero"><div><h1>${줄(내용.인사말)}</h1><p class="lead">${줄(내용.인사설명)}</p><a class="btn" href="#about">소개 보기</a></div>${사진칸(내용.대표사진, "여기에 대표 사진")}</div>
-    <div class="two"><div class="box"><h2>새 글</h2>${글목록(3)}</div><div class="box"><h2>다가오는 일정</h2>${다가오는()}</div></div>`,
-  about: () => 제목("소개", "이 홈페이지의 주인을 소개합니다") + `<div class="box text">${안전(내용.소개)}</div>`,
-  posts: () => 제목("글 모음", "제목을 누르면 글을 읽을 수 있어요") + `<div class="box">${글목록()}</div>`,
-  photos: () => 제목("사진첩", "함께한 순간을 모았어요") + `<div class="box grid">${내용.사진.map((p, i) => `<figure>${사진칸(p.파일, p.파일 ? p.설명 : "사진 " + (i + 1))}<figcaption>${안전(p.설명)}</figcaption></figure>`).join("")}</div>`,
-  files: () => 제목("자료실", "자료를 누르면 열려요") + `<div class="box"><ul class="rows">${내용.자료.map(f => `<li>${f.주소 ? `<a href="${안전(f.주소)}" target="_blank" rel="noopener">` : "<div>"}<b>${안전(f.제목)}</b><small>${안전(f.설명)}</small>${f.주소 ? "</a>" : "</div>"}</li>`).join("")}</ul></div>`,
-  days: () => 제목("일정", "이전과 다음을 눌러 달을 바꿀 수 있어요") + 달력(),
-  qna: () => 제목("질문과 답", "질문을 누르면 답이 열려요") + `<div class="box">${내용.질문.map(q => `<details><summary>${안전(q.질문)}</summary><p>${줄(q.답)}</p></details>`).join("")}</div>`,
-  contact: () => 제목("연락", "편하게 연락 주세요") + `<div class="box text">${안전(내용.연락)}</div>`
-};
+function 홈() {
+  return `<div class="box hero"><div><p class="eng">${안전(내용.좌우명)}</p><h1>${줄(내용.인사말)}</h1><p class="lead">${줄(내용.인사설명)}</p><a class="btn" href="#calling">나의 소명 보기</a></div>${사진칸(내용.대표사진, "여기에 대표 사진")}</div>
+  <div class="box"><h2>나의 교육철학 <small class="sub">My Philosophy of Education</small></h2><blockquote class="text serif big">${안전(내용.교육철학)}</blockquote>${내용.교육철학영어 ? `<p class="eng-quote">${안전(내용.교육철학영어)}</p>` : ""}</div>
+  <div class="box"><h2>나의 이야기 <small class="sub">My Story</small></h2><div class="text story">${안전(내용.나의이야기)}</div>${내용.나의이야기영어 ? `<p class="closing serif">${안전(내용.나의이야기영어)}</p>` : ""}</div>
+  <div class="box"><h2>최근 기록</h2>${기록목록(모든기록().slice(0, 5), true)}</div>
+  <h2>정원 둘러보기</h2><div class="cards">${공간.map(s => `<a href="#${s.주소}"><b>${안전(s.이름)}</b><small>${안전(s.영어)}</small></a>`).join("")}</div>`;
+}
+
+function 공간화면(s) {
+  if (s.자료) return 머리(s) + `<div class="box"><ul class="rows">${s.자료.map(f => `<li>${f.주소 ? `<a href="${안전(f.주소)}" target="_blank" rel="noopener">` : "<div>"}<b>${안전(f.제목)}</b><small>${안전(f.설명)}</small>${f.주소 ? "</a>" : "</div>"}</li>`).join("")}</ul></div>`;
+  const 위 = s.주소 === "calling" ? `<div class="calling">${내용.소명.map(c => `<div><h2 class="serif">${안전(c.말)}</h2><p>${안전(c.질문)}</p><p class="ans">${안전(c.답)}</p></div>`).join("")}</div>
+    <div class="box statement"><p class="eng">My Calling Statement</p><h2>나의 소명 선언문</h2><p class="text serif say">${안전(내용.소명선언)}</p>${내용.소명선언영어 ? `<p class="closing serif">${안전(내용.소명선언영어)}</p>` : ""}</div>` : "";
+  const 목록 = (s.글 || []).map((g, i) => ({ ...g, 곳: s.주소, 번호: i })).sort((a, b) => b.날짜.localeCompare(a.날짜));
+  const 사진들 = 목록.filter(g => g.사진);
+  const 갤러리 = 사진들.length ? `<div class="gallery">${사진들.map(g => `<a href="#${g.곳}-${g.번호}"><img src="${안전(g.사진)}" alt="${안전(g.제목)}"></a>`).join("")}</div>` : "";
+  return 머리(s) + 위 + 갤러리 + `<div class="box"><h2>기록</h2>${기록목록(목록, false)}</div>`;
+}
+
+function 기록화면(s, g) {
+  return `<p class="eng">${안전(s.이름)}${g.주제 ? " · " + 안전(g.주제) : ""}</p><h1>${안전(g.제목)}</h1><p class="lead">${안전(g.날짜)}</p>
+    ${g.사진 ? `<figure class="box full"><img src="${안전(g.사진)}" alt="${안전(g.제목)}"></figure>` : ""}<div class="box text">${안전(g.본문)}</div><p><a href="#${s.주소}">${안전(s.이름)}(으)로 돌아가기</a></p>`;
+}
 
 function 그리기() {
-  const 주소 = location.hash.slice(1) || "home", 글번호 = 주소.match(/^post-(\d+)$/), g = 글번호 && 내용.글[글번호[1]];
-  const 지금 = g ? "posts" : 화면[주소] ? 주소 : "home";
-  $("main").innerHTML = g ? 제목(안전(g.제목), 안전(g.날짜)) + `<div class="box text">${안전(g.본문)}</div><p><a href="#posts">글 모음으로 돌아가기</a></p>` : 화면[지금]();
-  $("side").innerHTML = 메뉴.map(x => x.묶음 ? `<p>${안전(x.묶음)}</p>` : `<a href="#${x.주소}"${x.주소 === 지금 ? ' class="on" aria-current="page"' : ""}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${x.그림}"/></svg>${안전(x.이름)}</a>`).join("");
+  const 주소 = decodeURIComponent(location.hash.slice(1)) || "home";
+  const 짝 = 주소.match(/^([a-z]+)-(\d+)$/), s = 찾기(짝 ? 짝[1] : 주소), g = 짝 && s && s.글 && s.글[짝[2]];
+  const 지금 = s ? s.주소 : "home";
+  $("main").innerHTML = g ? 기록화면(s, g) : s ? 공간화면(s) : 홈();
+  $("side").innerHTML =
+    `<a href="#home"${지금 === "home" ? ' class="on" aria-current="page"' : ""}>${아이콘("home")}<span>나를 소개합니다<small>Home</small></span></a>` +
+    공간.map((x, i) => (i === 0 ? "<p>기록하고 탐구하기</p>" : x.주소 === "calling" ? "<p>소명과 나눔</p>" : "") +
+      `<a href="#${x.주소}"${x.주소 === 지금 ? ' class="on" aria-current="page"' : ""}>${아이콘(x.주소)}<span>${안전(x.이름)}<small>${안전(x.영어)}</small></span></a>`).join("");
   메뉴열기(false); scrollTo(0, 0);
 }
 function 메뉴열기(열기) { $("side").classList.toggle("show", 열기); document.querySelector(".open").setAttribute("aria-expanded", 열기); }
 document.title = $("name").textContent = 내용.이름;
 $("line").textContent = 내용.한줄소개;
 document.querySelector(".open").onclick = () => 메뉴열기(!$("side").classList.contains("show"));
-document.addEventListener("click", e => {
-  const m = e.target.closest("[data-m]");
-  if (m) { 달.setMonth(달.getMonth() + Number(m.dataset.m)); $("main").innerHTML = 화면.days(); $("main").querySelector(`[data-m="${m.dataset.m}"]`).focus(); }
-  else if (!e.target.closest(".side,.open") || e.target.closest(".side a")) 메뉴열기(false);
-});
+document.addEventListener("click", e => { if (!e.target.closest(".side,.open") || e.target.closest(".side a")) 메뉴열기(false); });
 addEventListener("hashchange", 그리기);
 그리기();
 </script>
