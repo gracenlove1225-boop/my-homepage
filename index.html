@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>나만의 홈페이지</title>
+<style>
+/* ========== 색깔 바꾸는 곳 ========== */
+:root{
+  --main:#1d4f91;     /* 대표 색 (맨 위, 선택한 메뉴) */
+  --point:#ffc94d;    /* 강조 색 (버튼) */
+  --soft:#eaf1fa;     /* 연한 색 (선택한 메뉴 바탕) */
+  --back:#f4f6f9;     /* 전체 바탕 */
+  --ink:#1c2733;      /* 글자 색 */
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--back);color:var(--ink);font:17px/1.7 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
+button,a{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--point);outline-offset:2px}
+.top{position:sticky;top:0;z-index:3;height:68px;background:var(--main);color:#fff;display:flex;align-items:center;gap:14px;padding:0 28px}
+.top strong{font-size:24px;letter-spacing:-.02em}
+.top span{opacity:.85;font-size:15px;margin-left:auto}
+.open{display:none;background:none;border:0;padding:8px;cursor:pointer;line-height:0}
+.side{position:fixed;top:68px;bottom:0;left:0;width:236px;background:#fff;border-right:1px solid #dde4ec;padding:18px 12px;overflow:auto;z-index:2}
+.side p{margin:20px 14px 6px;font-size:13px;font-weight:700;color:#5d6b7a}
+.side a{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:8px;text-decoration:none;font-size:16px;color:#43505e}
+.side a:hover{background:var(--back)}
+.side a.on{background:var(--soft);color:var(--main);font-weight:700}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+main{margin-left:236px;padding:36px;max-width:1180px}
+h1{font-size:30px;margin:0 0 6px;letter-spacing:-.02em;line-height:1.35}
+h2{font-size:21px;margin:0 0 14px}
+.lead{margin:0 0 26px;color:#536070}
+.box{background:#fff;border:1px solid #dde4ec;border-radius:12px;padding:26px}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center;margin-bottom:24px}
+.hero h1{font-size:36px;margin-bottom:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.btn{display:inline-block;background:var(--point);color:#1c2733;font-weight:700;text-decoration:none;border:0;border-radius:8px;padding:11px 22px;cursor:pointer}
+.photo{display:grid;place-items:center;aspect-ratio:4/3;background:var(--soft);color:var(--main);border-radius:10px;overflow:hidden;text-align:center;font-size:15px}
+.photo img{width:100%;height:100%;object-fit:cover}
+.rows{list-style:none;margin:0;padding:0}
+.rows li{border-bottom:1px solid #e6ebf1}
+.rows li:last-child{border:0}
+.rows a,.rows div{display:flex;justify-content:space-between;gap:16px;padding:13px 2px;text-decoration:none}
+.rows a:hover b{color:var(--main);text-decoration:underline;text-underline-offset:4px}
+.rows b{font-weight:600}
+.rows small{color:#5d6b7a;font-size:14px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.grid figure{margin:0}
+.grid figcaption{padding-top:8px}
+.text{white-space:pre-line}
+details{border-bottom:1px solid #e6ebf1;padding:14px 2px}
+details:last-child{border:0}
+summary{font-weight:600;cursor:pointer}
+details p{margin:10px 0 0}
+.calhead{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.calhead h2{margin:0;min-width:140px;text-align:center}
+.calhead button{border:1px solid #cfd8e2;background:#fff;border-radius:8px;padding:5px 14px;cursor:pointer}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid #e0e6ee;border-left:1px solid #e0e6ee}
+.cal>*{border-right:1px solid #e0e6ee;border-bottom:1px solid #e0e6ee;padding:6px 8px;font-size:14px}
+.cal .w{text-align:center;font-weight:700;background:var(--back)}
+.cal .d{min-height:86px}
+.cal .now{background:var(--soft)}
+.cal em{display:block;font-style:normal;background:var(--main);color:#fff;border-radius:5px;padding:2px 6px;margin-top:4px;font-size:13px;line-height:1.45}
+@media(max-width:800px){
+  .open{display:block;margin-left:-8px}
+  .top{padding:0 18px}.top span{display:none}.top strong{font-size:21px}
+  .side{transform:translateX(-100%);visibility:hidden;transition:transform .2s,visibility .2s;width:260px}
+  .side.show{transform:none;visibility:visible;box-shadow:0 0 0 100vmax rgba(20,30,45,.45)}
+  main{margin-left:0;padding:22px 16px}
+  .hero,.two{grid-template-columns:1fr}
+  .hero h1{font-size:29px}
+  .grid{grid-template-columns:1fr 1fr;gap:16px}
+  .box{padding:20px}
+  .cal>*{padding:4px 3px}.cal .d{min-height:64px}.cal em{font-size:11px;padding:1px 3px;word-break:break-all}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <button class="open" aria-label="메뉴 열기" aria-expanded="false"><svg viewBox="0 0 24 24" style="width:26px;height:26px"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <strong id="name"></strong><span id="line"></span>
+</header>
+<nav class="side" id="side" aria-label="메뉴"></nav>
+<main id="main"></main>
+
+<script>
+/* =====================================================
+   내용 바꾸는 곳: 따옴표 안의 글자만 바꾸면 됩니다
+   ===================================================== */
+const 내용 = {
+  이름: "홈페이지 이름",
+  한줄소개: "여기에 한 줄 소개를 쓰세요",
+
+  인사말: "반갑습니다.\n여기에 인사말을 쓰세요",
+  인사설명: "누구를 위한 홈페이지인지, 무엇을 볼 수 있는지 짧게 적어 주세요.",
+  대표사진: "",   // 사진을 같은 폴더에 넣고 파일 이름을 쓰세요. 예: "main.jpg"
+
+  소개: "이름, 하는 일, 좋아하는 것을 적어 주세요.\n\n이 홈페이지를 만든 이유도 함께 적으면 좋아요.",
+
+  글: [
+    { 제목: "첫 번째 글 제목", 날짜: "2026-12-19", 본문: "여기에 글을 쓰세요.\n\n줄을 바꾸면 화면에서도 줄이 바뀝니다." },
+    { 제목: "두 번째 글 제목", 날짜: "2026-12-18", 본문: "여기에 글을 쓰세요." },
+    { 제목: "세 번째 글 제목", 날짜: "2026-12-17", 본문: "여기에 글을 쓰세요." }
+  ],
+
+  자료: [
+    { 제목: "강의 자료 이름", 설명: "PDF", 주소: "" },   // 주소 예: "lecture.pdf" 또는 "https://..."
+    { 제목: "함께 보는 자료", 설명: "링크", 주소: "" }
+  ],
+
+  사진: [
+    { 파일: "", 설명: "사진 설명 1" },   // 파일 예: "photo1.jpg"
+    { 파일: "", 설명: "사진 설명 2" },
+    { 파일: "", 설명: "사진 설명 3" },
+    { 파일: "", 설명: "사진 설명 4" },
+    { 파일: "", 설명: "사진 설명 5" },
+    { 파일: "", 설명: "사진 설명 6" }
+  ],
+
+  일정: [
+    { 날짜: "2026-12-19", 제목: "홈페이지 만든 날" },
+    { 날짜: "2026-12-28", 제목: "일정 예시" },
+    { 날짜: "2027-01-09", 제목: "다음 일정 예시" }
+  ],
+
+  질문: [
+    { 질문: "자주 받는 질문을 쓰세요", 답: "여기에 답을 쓰세요." },
+    { 질문: "두 번째 질문을 쓰세요", 답: "여기에 답을 쓰세요." }
+  ],
+
+  연락: "공개해도 괜찮은 연락 방법만 적어 주세요.\n예: 인스타그램 주소"
+};
+
+/* 왼쪽 메뉴: 이름을 바꾸거나 줄을 지울 수 있어요 */
+const 메뉴 = [
+  { 주소: "home",  이름: "홈",       그림: "M3 11l9-8 9 8M5 9v12h14V9M10 21v-6h4v6" },
+  { 묶음: "나의 기록" },
+  { 주소: "about", 이름: "소개",     그림: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4 21c0-4 4-6 8-6s8 2 8 6" },
+  { 주소: "posts", 이름: "글 모음",   그림: "M12 6c-2-2-6-2-9-1v14c3-1 7-1 9 1 2-2 6-2 9-1V5c-3-1-7-1-9 1v14" },
+  { 주소: "photos",이름: "사진첩",    그림: "M4 7h4l2-3h4l2 3h4v13H4zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8" },
+  { 묶음: "함께 보기" },
+  { 주소: "files", 이름: "자료실",    그림: "M3 5h6l2 3h10v12H3z" },
+  { 주소: "days",  이름: "일정",     그림: "M4 5h16v16H4zM4 10h16M8 3v4M16 3v4" },
+  { 주소: "qna",   이름: "질문과 답", 그림: "M4 4h16v13H10l-5 4v-4H4zM8 9h8M8 13h5" },
+  { 주소: "contact",이름: "연락",    그림: "M3 6h18v13H3zM3 7l9 7 9-7" }
+];
+
+/* ========== 여기부터는 화면을 그리는 부분 ========== */
+const $ = id => document.getElementById(id);
+const 안전 = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+const 줄 = s => 안전(s).replace(/\n/g, "<br>");
+const 사진칸 = (파일, 글) => `<div class="photo">${파일 ? `<img src="${안전(파일)}" alt="${안전(글)}">` : 안전(글)}</div>`;
+const 오늘 = new Date();
+const 날짜글 = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+let 달 = new Date(오늘.getFullYear(), 오늘.getMonth(), 1);
+
+const 글목록 = 개수 => `<ul class="rows">${내용.글.slice(0, 개수).map((g, i) => `<li><a href="#post-${i}"><b>${안전(g.제목)}</b><small>${안전(g.날짜)}</small></a></li>`).join("") || "<li><div>아직 글이 없어요</div></li>"}</ul>`;
+const 다가오는 = () => {
+  const 목록 = 내용.일정.filter(x => x.날짜 >= 날짜글(오늘)).sort((a, b) => a.날짜.localeCompare(b.날짜)).slice(0, 3);
+  return `<ul class="rows">${목록.map(x => `<li><div><b>${안전(x.제목)}</b><small>${안전(x.날짜)}</small></div></li>`).join("") || "<li><div>다가오는 일정이 없어요</div></li>"}</ul>`;
+};
+const 달력 = () => {
+  const y = 달.getFullYear(), m = 달.getMonth(), 끝 = new Date(y, m + 1, 0).getDate();
+  let 칸 = [..."일월화수목금토"].map(w => `<div class="w">${w}</div>`).join("") + "<div></div>".repeat(달.getDay());
+  for (let d = 1; d <= 끝; d++) {
+    const 날 = 날짜글(new Date(y, m, d));
+    칸 += `<div class="d${날 === 날짜글(오늘) ? " now" : ""}">${d}${내용.일정.filter(x => x.날짜 === 날).map(x => `<em>${안전(x.제목)}</em>`).join("")}</div>`;
+  }
+  칸 += "<div></div>".repeat((7 - (달.getDay() + 끝) % 7) % 7);
+  return `<div class="box"><div class="calhead"><button data-m="-1" aria-label="이전 달">이전</button><h2>${y}년 ${m + 1}월</h2><button data-m="1" aria-label="다음 달">다음</button></div><div class="cal">${칸}</div></div>`;
+};
+const 제목 = (t, s) => `<h1>${t}</h1><p class="lead">${s}</p>`;
+
+const 화면 = {
+  home: () => `<div class="box hero"><div><h1>${줄(내용.인사말)}</h1><p class="lead">${줄(내용.인사설명)}</p><a class="btn" href="#about">소개 보기</a></div>${사진칸(내용.대표사진, "여기에 대표 사진")}</div>
+    <div class="two"><div class="box"><h2>새 글</h2>${글목록(3)}</div><div class="box"><h2>다가오는 일정</h2>${다가오는()}</div></div>`,
+  about: () => 제목("소개", "이 홈페이지의 주인을 소개합니다") + `<div class="box text">${안전(내용.소개)}</div>`,
+  posts: () => 제목("글 모음", "제목을 누르면 글을 읽을 수 있어요") + `<div class="box">${글목록()}</div>`,
+  photos: () => 제목("사진첩", "함께한 순간을 모았어요") + `<div class="box grid">${내용.사진.map((p, i) => `<figure>${사진칸(p.파일, p.파일 ? p.설명 : "사진 " + (i + 1))}<figcaption>${안전(p.설명)}</figcaption></figure>`).join("")}</div>`,
+  files: () => 제목("자료실", "자료를 누르면 열려요") + `<div class="box"><ul class="rows">${내용.자료.map(f => `<li>${f.주소 ? `<a href="${안전(f.주소)}" target="_blank" rel="noopener">` : "<div>"}<b>${안전(f.제목)}</b><small>${안전(f.설명)}</small>${f.주소 ? "</a>" : "</div>"}</li>`).join("")}</ul></div>`,
+  days: () => 제목("일정", "이전과 다음을 눌러 달을 바꿀 수 있어요") + 달력(),
+  qna: () => 제목("질문과 답", "질문을 누르면 답이 열려요") + `<div class="box">${내용.질문.map(q => `<details><summary>${안전(q.질문)}</summary><p>${줄(q.답)}</p></details>`).join("")}</div>`,
+  contact: () => 제목("연락", "편하게 연락 주세요") + `<div class="box text">${안전(내용.연락)}</div>`
+};
+
+function 그리기() {
+  const 주소 = location.hash.slice(1) || "home", 글번호 = 주소.match(/^post-(\d+)$/), g = 글번호 && 내용.글[글번호[1]];
+  const 지금 = g ? "posts" : 화면[주소] ? 주소 : "home";
+  $("main").innerHTML = g ? 제목(안전(g.제목), 안전(g.날짜)) + `<div class="box text">${안전(g.본문)}</div><p><a href="#posts">글 모음으로 돌아가기</a></p>` : 화면[지금]();
+  $("side").innerHTML = 메뉴.map(x => x.묶음 ? `<p>${안전(x.묶음)}</p>` : `<a href="#${x.주소}"${x.주소 === 지금 ? ' class="on" aria-current="page"' : ""}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${x.그림}"/></svg>${안전(x.이름)}</a>`).join("");
+  메뉴열기(false); scrollTo(0, 0);
+}
+function 메뉴열기(열기) { $("side").classList.toggle("show", 열기); document.querySelector(".open").setAttribute("aria-expanded", 열기); }
+document.title = $("name").textContent = 내용.이름;
+$("line").textContent = 내용.한줄소개;
+document.querySelector(".open").onclick = () => 메뉴열기(!$("side").classList.contains("show"));
+document.addEventListener("click", e => {
+  const m = e.target.closest("[data-m]");
+  if (m) { 달.setMonth(달.getMonth() + Number(m.dataset.m)); $("main").innerHTML = 화면.days(); $("main").querySelector(`[data-m="${m.dataset.m}"]`).focus(); }
+  else if (!e.target.closest(".side,.open") || e.target.closest(".side a")) 메뉴열기(false);
+});
+addEventListener("hashchange", 그리기);
+그리기();
+</script>
+</body>
+</html>
